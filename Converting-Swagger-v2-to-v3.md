@@ -2,21 +2,21 @@ Some of these apps have swagger v2. We want to use V3. We can run these commands
 
 
 ```bash
-export V2_SPEC_FILE=myapp-v2.yaml
-export V3_SPEC_FILE=myapp-v3.yaml
+export V2=myapp-v2.yaml
+export V3=myapp-v3.yaml
 
 # Optional: Only use this step if you need to download it from a remote URL
 export SWAGGER_URL=https://www.refugerestrooms.org/api/swagger_doc.json
-curl -o $V2_SPEC_NAME $SWAGGER_URL
+curl -o $V2 $SWAGGER_URL
 
 # Use the Swagger converter API
 curl -X POST "https://converter.swagger.io/api/convert" \
      -H "Content-Type: application/yaml" \
-     --data-binary @$V2_SPEC_FILE \
+     --data-binary @$V2 \
      -o tmp.json
 
 # use yq to convert it to yaml
-yq -Poy . tmp.json > $V3_SPEC_FILE
+yq -Poy . tmp.json > $V3
 
 # remove the JSON one
 rm tmp.json
