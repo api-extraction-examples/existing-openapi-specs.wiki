@@ -19,5 +19,5 @@ curl -X POST "https://converter.swagger.io/api/convert" \
 yq -Poy . tmp.json > $V3_SPEC_FILE
 
 # remove the JSON one
-rm $V2_SPEC_FILE
+rm tmp.json
 ```
